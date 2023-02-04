@@ -1,4 +1,4 @@
-## Core
+# ffuf documentation
 Many of the command line flags of `ffuf` are the same than in `curl` so in case you are an avid curl user, you should feel right at home with many ffuf commands.
 
 To configure a ffuf run, two things are mandatory: 
