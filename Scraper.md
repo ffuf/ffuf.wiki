@@ -1,5 +1,3 @@
-# Scraper
-
 Ffuf has a powerful built-in scraper that does some heavy lifting on your behalf. Common use cases are fingerprinting 
 interesting software, passively looking for exposed credentials (of a known format) or just simply saving HTML titles
 for pages matched.
