@@ -79,7 +79,7 @@ expression: `html>head>title`
         "groupname": "website_info",
         "rules": [
                 {
-                    "name": "html_tite",
+                    "name": "html_title",
                     "rule": "html>head>title",
                     "target": "body",
                     "type": "query",
