@@ -2,7 +2,7 @@
 Many of the command line flags of `ffuf` are the same than in `curl` so in case you are an avid curl user, you should feel right at home with many ffuf commands.
 
 To configure a ffuf run, two things are mandatory: 
- - Having a wordlist, or a command that provides different inputs
+ - Having a wordlist, or a [command that provides different inputs](Input-methods)
  - Setting up a `FUZZ` keyword in some part of the request
 
 ```
@@ -214,3 +214,16 @@ json, ejson, html, md, csv, ecsv
 Changing the stdout messages from human-friendly default formatting to a jsonlines format for machine readable real-time output can prove to be beneficial in cases where the user might want to run `ffuf` as a part of automation process and to react on the matches real-time.
 
 The stdout output can be changed to jsonlines with a command line flag `-json`
+
+### More features
+
+The basics above get you fuzzing. These pages cover the features that make ffuf fast to run and easy to live with on real targets:
+
+- [Autocalibration](Autocalibration) - let ffuf work out the junk-response filters for you
+- [Recursion](Recursion) - discover a directory and automatically fuzz inside it
+- [Interactive console](Interactive-console) - pause a running scan to adjust filters, rate, and the job queue
+- [Input methods](Input-methods) - generate inputs from a command, expand extensions, DirSearch mode
+- [Encoders](Encoders) - URL encode, base64, hash, or chain transformations onto your payloads
+- [Scraper](Scraper) - pull data out of matched responses with regex or CSS-style selectors
+- [FFUFHASH mapping](Ffufhash-mapping) - map a callback back to the exact request that sent it
+- [Configuration](Configuration) - config file location and the ffuf directories
