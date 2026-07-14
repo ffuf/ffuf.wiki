@@ -61,3 +61,9 @@ Some wordlists carry `#` comments or metadata. `-ic` skips them: a line starting
 ```
 ffuf -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ' -ic
 ```
+
+## See also
+
+- [Encoders](Encoders) - transform payloads on the way out
+- [Wordlists](Home#wordlists) - the default input method
+- [CLI flag reference](CLI-flags)

@@ -45,3 +45,8 @@ A couple worth calling out:
 # Send the sha256 of each word
 ffuf -w wordlist.txt -u 'https://ffuf.io.fi/verify/FUZZ' -enc 'FUZZ:sha256'
 ```
+
+## See also
+
+- [Input methods](Input-methods) - other ways to shape and source input
+- [CLI flag reference](CLI-flags)

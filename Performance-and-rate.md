@@ -72,3 +72,9 @@ ffuf -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ' -sa
 ```
 ffuf -s -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ'
 ```
+
+## See also
+
+- [Recursion](Recursion) - queued jobs that maxtime-job applies to
+- [Interactive console](Interactive-console) - change the rate mid-run
+- [CLI flag reference](CLI-flags)

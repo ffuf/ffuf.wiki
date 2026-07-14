@@ -66,3 +66,9 @@ ffuf -w wordlist.txt:PATH -u 'https://ffuf.io.fi/PATH' -ac -ack PATH
 ## What to expect
 
 When calibration finds something, ffuf adds the filter itself and the run continues with that filter active, so the count of matches you see drops to the interesting ones. If the probes have nothing in common (no shared size, word, or line count), ffuf tells you it couldn't calibrate and runs without adding a filter, in which case you're back to filtering by hand.
+
+## See also
+
+- [Matching and filtering](Home#matching-and-filtering) - the filters autocalibration sets for you
+- [Recursion](Recursion) - where per-host calibration earns its keep
+- [CLI flag reference](CLI-flags)

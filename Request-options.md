@@ -59,3 +59,8 @@ ffuf -w payloads.txt -u 'https://ffuf.io.fi/FUZZ' -raw
 ```
 ffuf -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ' -ignore-body
 ```
+
+## See also
+
+- [Request configuration](Home#request-configuration) - verb, headers, body, and proxies
+- [CLI flag reference](CLI-flags)

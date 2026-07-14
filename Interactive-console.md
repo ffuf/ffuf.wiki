@@ -77,3 +77,9 @@ Running ffuf from a script, a pipe, or anywhere without a real terminal? Turn th
 ```
 ffuf -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ' -noninteractive
 ```
+
+## See also
+
+- [Recursion](Recursion) - the feature that fills the job queue
+- [Performance and rate](Performance-and-rate) - the rate you adjust live
+- [CLI flag reference](CLI-flags)

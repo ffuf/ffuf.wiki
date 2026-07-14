@@ -40,4 +40,9 @@ The hash consists of two parts.
 
 Each run configuration gets has its own SHA256 hash that is saved to `$XDG_CONFIG_HOME/ffuf/history` directory with all the command line options for the invocation. For the sake of this example, the configration is saved to a subdirectory `853a7a41400e25a138be44707ccdeff2bef4c29bac4ee9746f97d05d89a2b2ce` and first five bytes of the SHA256 hash are used for the first half of the `FFUFHASH` value.
 
-The second part of the hash ( `ff` in this example ) is simply a hex value of the input position. 
+The second part of the hash ( `ff` in this example ) is simply a hex value of the input position.
+
+## See also
+
+- [Configuration](Configuration) - where the history that backs FFUFHASH is stored
+- [CLI flag reference](CLI-flags) 

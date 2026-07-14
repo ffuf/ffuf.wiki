@@ -264,3 +264,4 @@ The basics above get you fuzzing. These pages cover the features that make ffuf 
 - [Scraper](Scraper) - pull data out of matched responses with regex or CSS-style selectors
 - [FFUFHASH mapping](Ffufhash-mapping) - map a callback back to the exact request that sent it
 - [Configuration](Configuration) - config file location and the ffuf directories
+- [CLI flag reference](CLI-flags) - every flag in one table, grouped like `ffuf -h`

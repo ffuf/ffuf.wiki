@@ -1,6 +1,7 @@
 ### ffuf wiki
 
 - [Home](Home)
+- [CLI flag reference](CLI-flags)
 
 **Input**
 

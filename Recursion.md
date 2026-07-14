@@ -48,3 +48,9 @@ When a match sits past the limit, ffuf leaves it alone and says so instead of si
 ## Working with the queue
 
 Every directory ffuf recurses into becomes a queued job, and you don't have to just watch them pile up. The [Interactive console](Interactive-console) lets you inspect and prune the queue while the scan runs: `queueshow` lists the jobs, `queuedel` drops one you don't care about, and `queueskip` jumps to the next. That pairs well with greedy runs, where the queue can grow fast.
+
+## See also
+
+- [Interactive console](Interactive-console) - inspect and prune the recursion queue live
+- [Performance and rate](Performance-and-rate) - cap runtime so one branch doesn't run away
+- [CLI flag reference](CLI-flags)

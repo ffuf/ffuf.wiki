@@ -30,3 +30,9 @@ Ffuf will save the ffuf command history under `$XDG_CONFIG_HOME/ffuf/history/` t
 ### Scraper
 
 A directory `$XDG_CONFIG_HOME/ffuf/scraper/` is created to store [scraper](https://github.com/ffuf/ffuf/wiki/Scraper) rules and definitions.
+
+## See also
+
+- [FFUFHASH mapping](Ffufhash-mapping) - uses the history directory
+- [Scraper](Scraper) - uses the scraper directory
+- [CLI flag reference](CLI-flags)
