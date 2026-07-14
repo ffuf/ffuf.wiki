@@ -45,6 +45,14 @@ This is an alternative multi-wordlist mode. When running a pitchfork operation, 
 ffuf -mode pitchfork -w usernames.txt:USER -w user_ids.txt:UID -u 'https://example.org/u/UID/profile/USER'
 ```
 
+##### Sniper mode
+Sniper is the odd one out. Instead of multiple wordlists, it takes a single wordlist and a set of marked positions, and fuzzes one position at a time. Wrap each spot you want to test in a pair of `§` markers, and ffuf runs the wordlist against each marked location in turn, as separate queued jobs. Reach for it when you have specific injection points in mind rather than a whole path to brute force.
+
+```
+# Fuzz the id position and the name position, one at a time, from a single wordlist
+ffuf -mode sniper -w payloads.txt -u 'https://example.org/user/§id§' -X POST -d 'name=§name§'
+```
+
 #### Wordlist resources
 Here are links to couple of really good wordlist collections / combinations.
 
@@ -193,6 +201,17 @@ ffuf -w sqli_payloads.txt -u 'https://ffuf.io.fi/api/something' \
      -H 'Content-Type: application/json' -d '{"id":"FUZZ"}' -mt >5000
 ```
 
+#### Combining matchers and filters
+When you set more than one matcher, or more than one filter, `-mmode` and `-fmode` decide how they combine. Both default to `or`.
+
+- Matchers in `or` mode keep a response that matches any matcher; in `and` mode, only one that matches every matcher.
+- Filters in `or` mode drop a response that matches any filter; in `and` mode, only one that matches every filter.
+
+```
+# Keep only responses that are 200 AND contain the word "admin"
+ffuf -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ' -mc 200 -mr admin -mmode and
+```
+
 ### Output
 
 ffuf has different ways to display output in both - standard output in terminal as well as output files in various file formats.
@@ -209,6 +228,14 @@ json, ejson, html, md, csv, ecsv
  - Base64 encoded payload in CSV for funky input data `ecsv`
  - All of the above: `all`, the `-o filename` is used for the base name only, and the file format part is appended as an file name extension.
 
+#### Saving more than the summary
+Beyond the results file, ffuf can keep the full picture of a run:
+
+- `-od <dir>` stores the matched responses, bodies and all, as files in a directory, so you can go back and inspect exactly what came back.
+- `-audit-log <file>` writes an audit log of every request, response, and the config used: the complete record of the run.
+- `-debug-log <file>` writes ffuf's internal logging, for when something is misbehaving and you want the detail.
+- `-or` skips creating the output file at all when a run finds nothing, so automated runs don't litter empty files.
+
 #### JSONlines stdout output
 
 Changing the stdout messages from human-friendly default formatting to a jsonlines format for machine readable real-time output can prove to be beneficial in cases where the user might want to run `ffuf` as a part of automation process and to react on the matches real-time.
@@ -223,6 +250,8 @@ The basics above get you fuzzing. These pages cover the features that make ffuf 
 - [Recursion](Recursion) - discover a directory and automatically fuzz inside it
 - [Interactive console](Interactive-console) - pause a running scan to adjust filters, rate, and the job queue
 - [Input methods](Input-methods) - generate inputs from a command, expand extensions, DirSearch mode
+- [Request options](Request-options) - cookies, client certs, HTTP/2, SNI, redirects, raw URI
+- [Performance and rate](Performance-and-rate) - threads, rate limiting, delays, time and error limits
 - [Encoders](Encoders) - URL encode, base64, hash, or chain transformations onto your payloads
 - [Scraper](Scraper) - pull data out of matched responses with regex or CSS-style selectors
 - [FFUFHASH mapping](Ffufhash-mapping) - map a callback back to the exact request that sent it

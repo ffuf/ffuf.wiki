@@ -8,6 +8,10 @@
 - [Input methods](Input-methods)
 - [Encoders](Encoders)
 
+**Requests**
+
+- [Request options](Request-options)
+
 **Matching and filtering**
 
 - [Matchers and filters](Home#matching-and-filtering)
@@ -17,6 +21,7 @@
 
 - [Recursion](Recursion)
 - [Interactive console](Interactive-console)
+- [Performance and rate](Performance-and-rate)
 - [Scraper](Scraper)
 
 **Output**
