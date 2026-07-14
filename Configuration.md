@@ -2,6 +2,16 @@ Previously ffuf read the (optional) static configuration file from `$HOME/.ffufr
 
 Various additional directories are also created under `$XDG_CONFIG_HOME/ffuf` for some of other ffuf features.
 
+## Loading a specific config file
+
+The `ffufrc` above is read automatically. To load a different config file for a single run, point ffuf at it with `-config`:
+
+```
+ffuf -config ./engagement.ffufrc -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ'
+```
+
+The file is TOML. Its settings are applied first, and anything you pass on the command line overrides them, so you can keep your common options (threads, headers, default matchers) in a config file and change just the per-run pieces on the command line.
+
 
 ## XDG?
 

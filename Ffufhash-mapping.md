@@ -36,7 +36,7 @@ This also means that unfortunately wordlists read from stdin ( using `-w -` ) ca
 
 Example hash: `853a7ff`
 
-Te hash consists of two parts. 
+The hash consists of two parts. 
 
 Each run configuration gets has its own SHA256 hash that is saved to `$XDG_CONFIG_HOME/ffuf/history` directory with all the command line options for the invocation. For the sake of this example, the configration is saved to a subdirectory `853a7a41400e25a138be44707ccdeff2bef4c29bac4ee9746f97d05d89a2b2ce` and first five bytes of the SHA256 hash are used for the first half of the `FFUFHASH` value.
 

@@ -66,7 +66,7 @@ There are quite a few different ways to customize the request, but I'm going to 
 
 You can supply ffuf with a raw HTTP `-request` file. ffuf will parse the request and configure all the required headers, POST/PUT/PATCH body data, request verb - you name it. 
 
-The only information the raw HTTP request does not carry over is the protocol - either HTTP or HTTPS. In the modern world HTTPS is the default, and ffuf is no different in this regard. If you however are targeting a plain HTTP service, you can tell that to ffuf with a command line parameter `-reqeust-proto http` 
+The only information the raw HTTP request does not carry over is the protocol - either HTTP or HTTPS. In the modern world HTTPS is the default, and ffuf is no different in this regard. If you however are targeting a plain HTTP service, you can tell that to ffuf with a command line parameter `-request-proto http` 
 
 ```
 # Raw request example
@@ -122,7 +122,8 @@ The reasoning to send only the matches is basically to not to overpopulate the p
 ```
 # Replay-proxy example
 ffuf -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ' -replay-proxy 'http://127.0.0.1:8080'
-````
+```
+
 ### Matching and filtering
 
 The internal logic that ffuf utilizes is as follows:
@@ -187,6 +188,13 @@ To use this type of matcher / filter you don't need to be an regex ninja though!
 While regexes are case sensitive by default, you can prefix your regex with `(?i)` to make it case insensitive.
 
 The example below fuzzes through different GET parameter names, and looks for open redirect vulnerabilities by looking into `Location` header in the response.
+
+```
+# Fuzz parameter names with a redirect payload, flag any reflected into the Location header
+ffuf -w params.txt -u 'https://ffuf.io.fi/?FUZZ=https://example.com/' -mr 'Location: https://example.com'
+```
+
+The regex runs against the response headers and body together, so you can match on a header like `Location` just as easily as on page content. One handy detail: a keyword in the regex is swapped for the actual payload before matching, so `-mr 'Location: .*FUZZ'` fires whenever your input is reflected straight back into the response.
 
 **Time based: -mt and -ft**
 Response time based matching and filtering works great for timing attacks as well as matching for timing based sql injection attacks.
