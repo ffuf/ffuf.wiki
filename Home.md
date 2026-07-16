@@ -265,3 +265,6 @@ The basics above get you fuzzing. These pages cover the features that make ffuf 
 - [FFUFHASH mapping](Ffufhash-mapping) - map a callback back to the exact request that sent it
 - [Configuration](Configuration) - config file location and the ffuf directories
 - [CLI flag reference](CLI-flags) - every flag in one table, grouped like `ffuf -h`
+
+### Contributing to ffuf
+Working on ffuf itself rather than running it? The [Contributing](Contributing) section explains the architecture and subsystems, starting with [how CLI flags and help are declared](Contributing-Flags-and-Help).

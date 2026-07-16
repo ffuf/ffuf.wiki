@@ -33,3 +33,8 @@
 **Reference**
 
 - [Configuration](Configuration)
+
+**Contributing**
+
+- [Overview and architecture](Contributing)
+- [Flags and help declaration](Contributing-Flags-and-Help)
