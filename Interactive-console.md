@@ -38,6 +38,22 @@ Type `help` (or `?`) for the full list:
  help                - you are looking at it
 ```
 
+## While you're paused
+
+Opening the console pauses new requests, but requests already in flight keep coming back. Rather than let their results scroll the console off your screen, ffuf holds them: they're recorded, but not printed, while you're in the console. The prompt shows how many are waiting:
+
+```
+[3 new] >
+```
+
+When you resume, ffuf tells you how many turned up and carries on:
+
+```
+3 new match(es) found while paused. Type "show" to display them.
+```
+
+Held matches are real results: `show` prints them, `savejson` includes them, and they land in your output file. They're just kept out of the console so the banner and your commands stay put. If you tighten a filter while paused, any held match that no longer passes is dropped from that count too, so the number never contradicts what `show` prints.
+
 ## Adjusting filters mid-run
 
 This is the part you'll actually use. Say the scan is filling up with 302s you don't want. Pause and set a status filter without losing the run:
@@ -53,6 +69,8 @@ The `fc / fl / fw / fs / ft` commands *replace* the filter for that attribute, a
 ```
 
 When you change a filter, ffuf re-applies it to the results you've already collected, not just future requests, so the matches on your screen get cleaned up too. The help screen shows the current value next to each filter so you can see what's set.
+
+Filtering only removes, it can't bring matches back. ffuf doesn't keep the responses it already filtered out, so relaxing or clearing a filter won't resurrect earlier matches it discarded. If you need them back, `restart` resets the state and re-runs the current job from the top.
 
 ## Rate and queue
 
