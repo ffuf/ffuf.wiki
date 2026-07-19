@@ -60,6 +60,7 @@ A run moves through these stages:
 ## See also
 
 - [Flags and help declaration](Contributing-Flags-and-Help) - the flag/config/help system in depth
+- [Preflight and postflight internals](Contributing-Preflight) - a feature that spans flags, config, and the runner
 - [Testing](Contributing-Testing) - the test layers and how to run them
 - [Home](Home) - the user-facing documentation
 - [Configuration](Configuration) - config file and directory layout

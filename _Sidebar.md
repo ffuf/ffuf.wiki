@@ -12,6 +12,7 @@
 **Requests**
 
 - [Request options](Request-options)
+- [Preflight and postflight](Preflight-and-postflight)
 
 **Matching and filtering**
 
@@ -38,4 +39,5 @@
 
 - [Overview and architecture](Contributing)
 - [Flags and help declaration](Contributing-Flags-and-Help)
+- [Preflight and postflight internals](Contributing-Preflight)
 - [Testing](Contributing-Testing)

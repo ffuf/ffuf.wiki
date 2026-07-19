@@ -63,4 +63,5 @@ ffuf -w wordlist.txt -u 'https://ffuf.io.fi/FUZZ' -ignore-body
 ## See also
 
 - [Request configuration](Home#request-configuration) - verb, headers, body, and proxies
+- [Preflight and postflight](Preflight-and-postflight) - run auth/setup requests around each fuzzing request
 - [CLI flag reference](CLI-flags)
